@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit the width of a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lukeria Starikova | Portfolio</title>
+  <meta name="description" content="Portfolio of Lukeria Starikova, Creative Industries Management student in Berlin.">
+
+  <!-- Font: Archivo (a first try, easy to swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" = run the script after the page has loaded -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. Welcome screen -->
+  <header class="welcome" id="home">
+    <h1 class="name">
+      <span class="name-block name-first">Lukeria</span>
+      <span class="name-block name-last">Starikova</span>
+    </h1>
+
+    <!-- script.js draws the drips inside this empty path -->
+    <svg class="drips" aria-hidden="true">
+      <path id="drips-path"></path>
+    </svg>
+  </header>
+
+  <main>
+    <!-- 2. About -->
+    <section class="section section-about" id="about">
+      <h2>About</h2>
+      <p>
+        I’m Lukeria, a Creative Industries Management student from Tbilisi,
+        now based in Berlin. Languages have been my thing since school:
+        I speak six and keep working on all of them. I have a strong visual
+        sense and love shaping things so they feel easy to read, use and
+        work with. And I’m not afraid of numbers.
+      </p>
+    </section>
+
+    <!-- 3. Projects -->
+    <section class="section" id="projects">
+      <h2>Projects</h2>
+      <p>Placeholder: my project cards come here.</p>
+    </section>
+
+    <!-- 4. Skills & Languages (&amp; is how HTML writes "&") -->
+    <section class="section" id="skills">
+      <h2>Skills &amp; Languages</h2>
+
+      <h3 class="subheading">Languages</h3>
+      <!-- Each language is one "sticker": the name big, the level small -->
+      <ul class="stickers">
+        <li class="sticker"><span class="sticker-name">Russian</span><span class="sticker-level">Native</span></li>
+        <li class="sticker"><span class="sticker-name">Georgian</span><span class="sticker-level">Native</span></li>
+        <li class="sticker"><span class="sticker-name">English</span><span class="sticker-level">B2, Cambridge PET Grade A</span></li>
+        <li class="sticker"><span class="sticker-name">German</span><span class="sticker-level">B1, DSD I</span></li>
+        <li class="sticker"><span class="sticker-name">Ukrainian</span><span class="sticker-level">Conversational</span></li>
+        <li class="sticker"><span class="sticker-name">Japanese</span><span class="sticker-level">JLPT N4</span></li>
+      </ul>
+
+      <h3 class="subheading">Tools &amp; skills</h3>
+      <ul class="tags">
+        <li class="tag">App Store Connect</li>
+        <li class="tag">Google Play Console</li>
+        <li class="tag">Excel / Google Sheets</li>
+        <li class="tag">Canva</li>
+        <li class="tag">Figma</li>
+        <li class="tag">Make</li>
+        <li class="tag">Translation &amp; copy editing</li>
+        <li class="tag">Inventory &amp; order tracking</li>
+      </ul>
+    </section>
+
+    <!-- 5. Melted ice cream (script.js adds "is-melted" at the end of the page) -->
+    <section class="melt" aria-label="Melted ice cream">
+      <div class="melt-scene">
+        <svg class="ice-cream" viewBox="0 0 400 320" role="img"
+             aria-label="Drawing: an ice cream melted upside down into a pink puddle">
+          <defs>
+            <!-- The waffle: grey squares, a white shine, black lines, turned 45° -->
+            <pattern id="waffle" width="24" height="24"
+                     patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="24" height="24" fill="#9B9B9B"/>
+              <rect x="6" y="6" width="7" height="7" fill="#FFFFFF"/>
+              <path d="M 0 0 H 24 M 0 0 V 24" stroke="#1C1C1C" stroke-width="6"/>
+            </pattern>
+          </defs>
+
+          <!-- The pink puddle on the floor -->
+          <path class="puddle" d="M 22 286 C 20 262 110 254 196 255 C 290 254 382 262 378 284
+                   C 376 300 336 298 324 307 C 306 319 262 309 222 313
+                   C 170 318 118 315 80 307 C 44 300 24 300 22 286 Z"/>
+
+          <!-- The cone, pointing up, and one drop on it -->
+          <g class="cone">
+            <path d="M 160 22 L 214 198 L 106 198 Z" fill="url(#waffle)"
+                  stroke="#1C1C1C" stroke-width="5" stroke-linejoin="round"/>
+            <path class="drop" d="M 160 52 C 165 61 171 69 171 77 A 11 11 0 0 1 149 77
+                   C 149 69 155 61 160 52 Z"/>
+          </g>
+
+          <!-- The melted scoop, lying on the floor under the cone -->
+          <path class="scoop" d="M 70 274 C 66 232 86 198 106 188 Q 120 176 134 185
+                   Q 148 172 162 183 Q 176 172 190 183 Q 204 176 216 189
+                   C 240 200 256 236 250 274 Z"/>
+          <!-- Two white lines make the scoop look round and shiny -->
+          <path class="shine" d="M 92 246 C 94 226 104 212 116 204"/>
+          <path class="shine" d="M 92 262 L 92 264"/>
+        </svg>
+
+        <p class="bubble">It’s hot, so hot, it’s hard to handle.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Contact (no phone number on purpose) -->
+  <footer class="section contact" id="contact">
+    <h2>Contact</h2>
+    <p class="contact-line">Let’s build something loud together.</p>
+    <ul class="contact-links">
+      <li><a href="mailto:yumenoshimaishere@gmail.com">yumenoshimaishere@gmail.com</a></li>
+      <!-- target="_blank" opens LinkedIn in a new tab -->
+      <li><a href="https://www.linkedin.com/in/lukeria-starikova-974071290" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

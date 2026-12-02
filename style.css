@@ -1,0 +1,379 @@
+/* ---------- Colours and sizes used on the whole page ---------- */
+:root {
+  --fuchsia: #FF2E9A;
+  --lime: #CFFF04;
+  --indigo: #5D00FF;
+  --orange: #FF4103;
+  --graphite: #1C1C1C;
+  --white: #FFFFFF;
+
+  --side-space: 20px;     /* empty space on the left and right */
+  --drips-height: 170px;  /* how far the drips can reach */
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box; /* padding counts as part of the width */
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--graphite);
+  font-family: "Archivo", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* ---------- Welcome screen ---------- */
+.welcome {
+  position: relative;     /* the drips are placed relative to this box */
+  display: flex;
+  align-items: center;    /* name is in the middle, top to bottom */
+  min-height: 72vh;       /* for older browsers */
+  min-height: 72svh;      /* 72% of the visible screen, so drips show too */
+  padding: 40px var(--side-space);
+  background: var(--fuchsia);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;  /* one word under the other */
+  align-items: flex-start; /* each block is only as wide as its word */
+  margin: 0;
+  font-size: clamp(2.25rem, 12vw, 10rem); /* smallest, flexible, biggest */
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.name-block {
+  padding: 0.08em 0.15em;
+}
+
+.name-first {
+  background: var(--lime);
+  color: var(--graphite);
+}
+
+.name-last {
+  margin-left: 0.3em;     /* the slightly offset second line */
+  background: var(--graphite);
+  color: var(--lime);
+}
+
+/* ---------- Drips ---------- */
+.drips {
+  position: absolute;
+  top: 100%;              /* start at the bottom edge of the welcome screen */
+  left: 0;
+  width: 100%;
+  height: var(--drips-height);
+  margin-top: -1px;       /* hides a thin gap between the box and the drips */
+  fill: var(--fuchsia);
+  pointer-events: none;   /* clicks go through the drips */
+}
+
+/* ---------- Sections below ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;         /* centre the section on wide screens */
+  padding: 64px var(--side-space);
+}
+
+.section-about {
+  padding-top: calc(var(--drips-height) + 48px); /* room for the drips */
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+p {
+  max-width: 60ch;        /* about 60 characters per line */
+  margin: 0;
+}
+
+/* ---------- Skills & Languages ---------- */
+.subheading {
+  margin: 40px 0 20px;
+  font-size: 1.125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Lists without dots, items side by side, next line when full */
+.stickers,
+.tags,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stickers {
+  gap: 16px 12px;           /* space between rows, space between stickers */
+}
+
+.sticker {
+  display: flex;
+  flex-direction: column;   /* level under the name */
+  padding: 0.25em 0.4em 0.35em;
+  background: var(--lime);
+  color: var(--graphite);
+  font-size: clamp(1.5rem, 6vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg); /* a bit crooked, like a real sticker */
+}
+
+/* Every 2nd sticker in a group of 3: dark */
+.sticker:nth-child(3n + 2) {
+  background: var(--graphite);
+  color: var(--lime);
+  transform: rotate(1deg);
+}
+
+/* Every 3rd sticker: pink */
+.sticker:nth-child(3n) {
+  background: var(--fuchsia);
+  transform: rotate(-0.5deg);
+}
+
+.sticker-level {
+  margin-top: 0.4em;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.tags {
+  gap: 10px;
+}
+
+.tag {
+  padding: 6px 14px;
+  border: 2px solid var(--graphite);
+  border-radius: 999px;     /* fully round ends */
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Melted ice cream ---------- */
+.melt {
+  padding: 32px var(--side-space) 0;
+}
+
+.melt-scene {
+  position: relative;       /* the bubble is placed inside this box */
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.ice-cream {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;        /* the wider puddle may go over the edge */
+}
+
+.puddle,
+.scoop,
+.drop {
+  fill: var(--fuchsia);
+}
+
+.drop {
+  stroke: var(--graphite);
+  stroke-width: 3;
+}
+
+.shine {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+/* "fill-box" = turn and stretch around the shape itself, not the whole picture */
+.puddle,
+.cone {
+  transform-box: fill-box;
+}
+
+.puddle {
+  transform-origin: center;
+  transition: transform 1.2s ease-out;
+}
+
+.cone {
+  transform-origin: 50% 100%; /* wobble around the bottom, where it sits */
+}
+
+/* The comic speech bubble */
+.bubble {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 3px solid var(--graphite);
+  border-radius: 24px;
+  background: var(--white);
+  font-size: clamp(0.95rem, 3.2vw, 1.375rem);
+  font-weight: 900;
+  line-height: 1.2;
+  opacity: 0;                 /* hidden at first */
+  transform: scale(0.4);
+  transform-origin: 10% 110%; /* grows out of its tail */
+  transition: opacity 0.2s, transform 0.45s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+
+/* The tail of the bubble: a dark triangle and a white one on top */
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  clip-path: polygon(30% 0, 100% 0, 0 100%);
+}
+
+.bubble::before {
+  left: 14px;
+  width: 38px;
+  height: 26px;
+  margin-top: -1px;
+  background: var(--graphite);
+}
+
+.bubble::after {
+  left: 20px;
+  width: 26px;
+  height: 17px;
+  margin-top: -4px;
+  background: var(--white);
+}
+
+/* ---- What happens at the end of the page ---- */
+.melt.is-melted .puddle {
+  transform: scaleX(1.15);    /* 1. the puddle spreads */
+}
+
+.melt.is-melted .drop {
+  animation: drop-slide 1.2s ease-in 0.4s forwards; /* 2. the drop slides */
+}
+
+.melt.is-melted .cone {
+  animation: wobble 0.8s ease-in-out 1.6s;          /* 3. the cone wobbles */
+}
+
+.melt.is-melted .bubble {
+  opacity: 1;                                       /* 4. the bubble pops up */
+  transform: scale(1) rotate(-3deg);
+  transition-delay: 2.4s;
+}
+
+@keyframes drop-slide {
+  85% {
+    transform: translateY(100px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(112px); /* hides under the scoop */
+    opacity: 0;
+  }
+}
+
+@keyframes wobble {
+  25% { transform: rotate(-6deg); }
+  55% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+/* Calm mode: show the end result at once, without movement */
+@media (prefers-reduced-motion: reduce) {
+  .melt .puddle,
+  .melt.is-melted .puddle {
+    transform: scaleX(1.15);
+    transition: none;
+  }
+
+  .melt .drop,
+  .melt.is-melted .drop {
+    opacity: 0;
+    animation: none;
+  }
+
+  .melt.is-melted .cone {
+    animation: none;
+  }
+
+  .melt .bubble,
+  .melt.is-melted .bubble {
+    opacity: 1;
+    transform: rotate(-3deg);
+    transition: none;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact-line {
+  margin-bottom: 24px;
+  font-size: clamp(1.75rem, 6vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.contact-links {
+  gap: 12px 32px;
+}
+
+.contact-links a {
+  color: var(--graphite);
+  font-size: clamp(1rem, 4.6vw, 1.75rem);
+  font-weight: 700;
+  text-decoration-color: var(--fuchsia);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;    /* the long email may break on small phones */
+}
+
+.contact-links a:hover {
+  background: var(--lime);
+}
+
+.contact-links a:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* ---------- Bigger screens (tablet and desktop) ---------- */
+@media (min-width: 768px) {
+  :root {
+    --side-space: 48px;
+    --drips-height: 240px;
+  }
+
+  .section {
+    padding-block: 112px; /* padding on top and bottom */
+  }
+
+  .section-about {
+    padding-top: calc(var(--drips-height) + 80px);
+  }
+
+  /* Less space above Contact, so the ice cream and its bubble
+     still fit on the screen at the end of the page */
+  .contact {
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+}
