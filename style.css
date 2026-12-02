@@ -8,7 +8,8 @@
   --white: #FFFFFF;
 
   --side-space: 20px;     /* empty space on the left and right */
-  --drips-height: 170px;  /* how far the drips can reach */
+  --drips-height: 170px;  /* how far the drips reach (room above About) */
+  --pink-light: #FF8CC6;  /* a lighter fuchsia, only for one ice cream scoop */
 }
 
 /* ---------- Basics ---------- */
@@ -69,15 +70,26 @@ body {
   left: 0;
   width: 100%;
   height: var(--drips-height);
+  overflow: visible;      /* the corner drip runs a little below this box */
   margin-top: -1px;       /* hides a thin gap between the box and the drips */
   fill: var(--fuchsia);
   pointer-events: none;   /* clicks go through the drips */
 }
 
+/* The white sections lie ON TOP of the long drip,
+   so the text stays readable where a drip runs behind it */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- Sections below ---------- */
 .section {
   max-width: 1100px;
-  margin: 0 auto;         /* centre the section on wide screens */
+  /* On wide screens: a third of the free space on the left, the rest on the right.
+     (Centred would be half on each side.) On phones this is 0. */
+  margin-left: max(0px, (100% - 1100px) / 3);
   padding: 64px var(--side-space);
 }
 
@@ -167,14 +179,10 @@ p {
 }
 
 /* ---------- Melted ice cream ---------- */
-.melt {
-  padding: 32px var(--side-space) 0;
-}
-
 .melt-scene {
   position: relative;       /* the bubble is placed inside this box */
   max-width: 480px;
-  margin: 0 auto;
+  margin: 48px auto 0;      /* on phone: below the contact text */
 }
 
 .ice-cream {
@@ -185,43 +193,32 @@ p {
 }
 
 .puddle,
-.scoop,
-.drop {
+.scoop {
   fill: var(--fuchsia);
 }
 
-.drop {
-  stroke: var(--graphite);
-  stroke-width: 3;
+.scoop-back {
+  fill: var(--pink-light);  /* so you can see there are two scoops */
 }
 
-.shine {
-  fill: none;
-  stroke: var(--white);
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-
-/* "fill-box" = turn and stretch around the shape itself, not the whole picture */
-.puddle,
-.cone {
-  transform-box: fill-box;
-}
-
+/* "fill-box" = stretch around the puddle itself, not the whole picture */
 .puddle {
+  transform-box: fill-box;
   transform-origin: center;
   transition: transform 1.2s ease-out;
 }
 
+/* The cone wobbles around its open end, at point (206, 220) of the drawing */
 .cone {
-  transform-origin: 50% 100%; /* wobble around the bottom, where it sits */
+  transform-box: view-box;
+  transform-origin: 206px 220px;
 }
 
 /* The comic speech bubble */
 .bubble {
   position: absolute;
   top: 0;
-  right: 0;
+  left: 0;                    /* top left: the cone points to the top right */
   width: 46%;
   margin: 0;
   padding: 12px 14px;
@@ -233,7 +230,7 @@ p {
   line-height: 1.2;
   opacity: 0;                 /* hidden at first */
   transform: scale(0.4);
-  transform-origin: 10% 110%; /* grows out of its tail */
+  transform-origin: 90% 110%; /* grows out of its tail */
   transition: opacity 0.2s, transform 0.45s cubic-bezier(0.3, 1.8, 0.6, 1);
 }
 
@@ -243,11 +240,11 @@ p {
   content: "";
   position: absolute;
   top: 100%;
-  clip-path: polygon(30% 0, 100% 0, 0 100%);
+  clip-path: polygon(0 0, 70% 0, 100% 100%); /* points down and right */
 }
 
 .bubble::before {
-  left: 14px;
+  right: 14px;
   width: 38px;
   height: 26px;
   margin-top: -1px;
@@ -255,7 +252,7 @@ p {
 }
 
 .bubble::after {
-  left: 20px;
+  right: 20px;
   width: 26px;
   height: 17px;
   margin-top: -4px;
@@ -267,29 +264,14 @@ p {
   transform: scaleX(1.15);    /* 1. the puddle spreads */
 }
 
-.melt.is-melted .drop {
-  animation: drop-slide 1.2s ease-in 0.4s forwards; /* 2. the drop slides */
-}
-
 .melt.is-melted .cone {
-  animation: wobble 0.8s ease-in-out 1.6s;          /* 3. the cone wobbles */
+  animation: wobble 0.8s ease-in-out 1.6s;          /* 2. the cone wobbles */
 }
 
 .melt.is-melted .bubble {
-  opacity: 1;                                       /* 4. the bubble pops up */
-  transform: scale(1) rotate(-3deg);
+  opacity: 1;                                       /* 3. the bubble pops up */
+  transform: scale(1) rotate(3deg);
   transition-delay: 2.4s;
-}
-
-@keyframes drop-slide {
-  85% {
-    transform: translateY(100px);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(112px); /* hides under the scoop */
-    opacity: 0;
-  }
 }
 
 @keyframes wobble {
@@ -306,12 +288,6 @@ p {
     transition: none;
   }
 
-  .melt .drop,
-  .melt.is-melted .drop {
-    opacity: 0;
-    animation: none;
-  }
-
   .melt.is-melted .cone {
     animation: none;
   }
@@ -319,7 +295,7 @@ p {
   .melt .bubble,
   .melt.is-melted .bubble {
     opacity: 1;
-    transform: rotate(-3deg);
+    transform: rotate(3deg);
     transition: none;
   }
 }
@@ -338,7 +314,7 @@ p {
 
 .contact-links a {
   color: var(--graphite);
-  font-size: clamp(1rem, 4.6vw, 1.75rem);
+  font-size: clamp(1rem, 4.6vw, 1.375rem);
   font-weight: 700;
   text-decoration-color: var(--fuchsia);
   text-decoration-thickness: 4px;
@@ -364,6 +340,7 @@ p {
 
   .section {
     padding-block: 112px; /* padding on top and bottom */
+    padding-inline: 32px; /* padding left and right */
   }
 
   .section-about {
@@ -375,5 +352,29 @@ p {
   .contact {
     padding-top: 40px;
     padding-bottom: 80px;
+  }
+}
+
+/* ---------- Wide screens: Contact left, ice cream right ---------- */
+@media (min-width: 900px) {
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* two equal halves */
+    gap: 48px;
+    align-items: center;            /* both at the same height */
+  }
+
+  .melt-scene {
+    width: 100%;
+    margin: 0;
+    justify-self: end;              /* to the right edge of its half */
+  }
+}
+
+/* ---------- Very wide screens: ice cream a bit further right ---------- */
+/* Only from 1280px, where there is enough white space on the right */
+@media (min-width: 1280px) {
+  .melt-scene {
+    margin-right: -56px;            /* 56px past the right edge of the text area */
   }
 }

@@ -78,57 +78,59 @@
       </ul>
     </section>
 
-    <!-- 5. Melted ice cream (script.js adds "is-melted" at the end of the page) -->
-    <section class="melt" aria-label="Melted ice cream">
-      <div class="melt-scene">
-        <svg class="ice-cream" viewBox="0 0 400 320" role="img"
-             aria-label="Drawing: an ice cream melted upside down into a pink puddle">
-          <defs>
-            <!-- The waffle: grey squares, a white shine, black lines, turned 45° -->
-            <pattern id="waffle" width="24" height="24"
-                     patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="24" height="24" fill="#9B9B9B"/>
-              <rect x="6" y="6" width="7" height="7" fill="#FFFFFF"/>
-              <path d="M 0 0 H 24 M 0 0 V 24" stroke="#1C1C1C" stroke-width="6"/>
-            </pattern>
-          </defs>
-
-          <!-- The pink puddle on the floor -->
-          <path class="puddle" d="M 22 286 C 20 262 110 254 196 255 C 290 254 382 262 378 284
-                   C 376 300 336 298 324 307 C 306 319 262 309 222 313
-                   C 170 318 118 315 80 307 C 44 300 24 300 22 286 Z"/>
-
-          <!-- The cone, pointing up, and one drop on it -->
-          <g class="cone">
-            <path d="M 160 22 L 214 198 L 106 198 Z" fill="url(#waffle)"
-                  stroke="#1C1C1C" stroke-width="5" stroke-linejoin="round"/>
-            <path class="drop" d="M 160 52 C 165 61 171 69 171 77 A 11 11 0 0 1 149 77
-                   C 149 69 155 61 160 52 Z"/>
-          </g>
-
-          <!-- The melted scoop, lying on the floor under the cone -->
-          <path class="scoop" d="M 70 274 C 66 232 86 198 106 188 Q 120 176 134 185
-                   Q 148 172 162 183 Q 176 172 190 183 Q 204 176 216 189
-                   C 240 200 256 236 250 274 Z"/>
-          <!-- Two white lines make the scoop look round and shiny -->
-          <path class="shine" d="M 92 246 C 94 226 104 212 116 204"/>
-          <path class="shine" d="M 92 262 L 92 264"/>
-        </svg>
-
-        <p class="bubble">It’s hot, so hot, it’s hard to handle.</p>
-      </div>
-    </section>
   </main>
 
-  <!-- 6. Contact (no phone number on purpose) -->
-  <footer class="section contact" id="contact">
-    <h2>Contact</h2>
-    <p class="contact-line">Let’s build something loud together.</p>
-    <ul class="contact-links">
-      <li><a href="mailto:yumenoshimaishere@gmail.com">yumenoshimaishere@gmail.com</a></li>
-      <!-- target="_blank" opens LinkedIn in a new tab -->
-      <li><a href="https://www.linkedin.com/in/lukeria-starikova-974071290" target="_blank" rel="noopener">LinkedIn</a></li>
-    </ul>
+  <!-- 5. The last section: Contact on the left, melted ice cream on the right.
+       No phone number on purpose. script.js adds "is-melted" at the end of the page. -->
+  <footer class="section contact melt" id="contact">
+    <div class="contact-text">
+      <h2 class="contact-line">Let’s build something loud together.</h2>
+      <h3 class="subheading">Contact info</h3>
+      <ul class="contact-links">
+        <li><a href="mailto:yumenoshimaishere@gmail.com">yumenoshimaishere@gmail.com</a></li>
+        <!-- target="_blank" opens LinkedIn in a new tab -->
+        <li><a href="https://www.linkedin.com/in/lukeria-starikova-974071290" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <div class="melt-scene">
+      <svg class="ice-cream" viewBox="0 0 400 320" role="img"
+           aria-label="Drawing: a tilted ice cream cone with two scoops melted into a pink puddle">
+        <defs>
+          <!-- The waffle: grey squares, a white shine, black lines, turned 45° -->
+          <pattern id="waffle" width="24" height="24"
+                   patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="24" height="24" fill="#9B9B9B"/>
+            <rect x="6" y="6" width="7" height="7" fill="#FFFFFF"/>
+            <path d="M 0 0 H 24 M 0 0 V 24" stroke="#1C1C1C" stroke-width="6"/>
+          </pattern>
+        </defs>
+
+        <!-- The pink puddle on the floor -->
+        <path class="puddle" d="M 22 286 C 20 262 110 254 196 255 C 290 254 382 262 378 284
+                 C 376 300 336 298 324 307 C 306 319 262 309 222 313
+                 C 170 318 118 315 80 307 C 44 300 24 300 22 286 Z"/>
+
+        <!-- Scoop 1 (lighter pink): rolled out to the left -->
+        <path class="scoop scoop-back" d="M 38 282 C 32 242 56 206 96 204
+                 C 136 202 162 238 156 282 Z"/>
+
+        <!-- The cone. The inner group turns it 30° to the right,
+             around the middle of its open end (206, 220). -->
+        <g class="cone">
+          <g transform="rotate(30 206 220)">
+            <path d="M 206 14 L 258 220 L 154 220 Z" fill="url(#waffle)"
+                  stroke="#1C1C1C" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- Scoop 2: still stuck in the open end of the cone -->
+        <path class="scoop" d="M 116 282 C 102 234 134 180 186 176 Q 204 166 220 178
+                 C 264 190 286 234 276 282 Z"/>
+      </svg>
+
+      <p class="bubble">It’s hot, so hot, it’s hard to handle.</p>
+    </div>
   </footer>
 
 </body>

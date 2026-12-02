@@ -16,6 +16,11 @@ const slotWidth = 80;   // about one drip every 80 pixels
 const duration = 2800;  // one drip flows for 2.8 seconds
 const delayStep = 350;  // some drips start a little later
 
+// The last drip, in the top right corner, is special:
+const longLength = 1.25;    // a bit longer than the longest normal drip (1)
+const longDuration = 6500;  // flows slowly, for 6.5 seconds
+const longDelay = 500;      // starts half a second after the page opens
+
 // Draws all drips. "time" = milliseconds since the start.
 function drawDrips(time) {
   const width = svg.clientWidth;
@@ -27,9 +32,12 @@ function drawDrips(time) {
   let d = "M 0 0"; // M = put the pen in the top left corner
 
   for (let i = 0; i < count; i++) {
+    const isLong = i === count - 1; // is this the corner drip?
+
     // How far this drip has flowed: from 0 (start) to 1 (finished)
-    const delay = ((i * 4) % 5) * delayStep;
-    const progress = Math.min(Math.max((time - delay) / duration, 0), 1);
+    const delay = isLong ? longDelay : ((i * 4) % 5) * delayStep;
+    const flowTime = isLong ? longDuration : duration;
+    const progress = Math.min(Math.max((time - delay) / flowTime, 0), 1);
     const eased = 1 - (1 - progress) ** 3; // fast at first, then slower
 
     const radius = slot * widths[i % widths.length]; // half of the drip's width
@@ -37,7 +45,8 @@ function drawDrips(time) {
 
     // The straight part of the drip, between the curve and the round tip
     const longest = height - bend - radius;
-    const straight = longest * lengths[i % lengths.length] * eased;
+    const length = isLong ? longLength : lengths[i % lengths.length];
+    const straight = longest * length * eased;
 
     const left = i * slot + gap;
     const right = (i + 1) * slot - gap;
@@ -53,8 +62,9 @@ function drawDrips(time) {
   path.setAttribute("d", d + " Z"); // Z = close the shape
 }
 
-// When the whole animation is over (the longest delay is 4 steps)
-const endTime = duration + delayStep * 4;
+// When the whole animation is over: when the slow corner drip has finished
+// (or the normal drips, if they ever take longer)
+const endTime = Math.max(duration + delayStep * 4, longDelay + longDuration);
 let currentTime = calmMode ? endTime : 0; // calm mode: finished drips at once
 let startTime = null;
 
@@ -69,8 +79,10 @@ function animate(now) {
 drawDrips(currentTime);
 if (!calmMode) requestAnimationFrame(animate);
 
-// Draw again when the window size changes or the phone is turned
+// Draw again when the window size changes or the phone is turned,
+// and when everything (like the font) has loaded
 window.addEventListener("resize", () => drawDrips(currentTime));
+window.addEventListener("load", () => drawDrips(currentTime));
 
 
 // ---------- The ice cream melts at the very end of the page ----------
