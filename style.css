@@ -10,6 +10,12 @@
   --side-space: 20px;     /* empty space on the left and right */
   --drips-height: 170px;  /* how far the drips reach (room above About) */
   --pink-light: #FF8CC6;  /* a lighter fuchsia, only for one ice cream scoop */
+  --section-space: 64px;  /* empty space above and below each section */
+}
+
+/* Main page only: 30% less space between the sections (64px -> 45px) */
+.home {
+  --section-space: 45px;
 }
 
 /* ---------- Basics ---------- */
@@ -204,12 +210,65 @@ footer {
   /* On wide screens: a third of the free space on the left, the rest on the right.
      (Centred would be half on each side.) On phones this is 0. */
   margin-left: max(0px, (100% - 1100px) / 3);
-  padding: 64px var(--side-space);
+  padding: var(--section-space) var(--side-space);
 }
 
 /* The first section after the drips (About, or the projects list) */
 .after-drips {
   padding-top: calc(var(--drips-height) + 48px); /* room for the drips */
+}
+
+/* ---------- About: the hole in the wall ---------- */
+.hole {
+  position: relative;          /* the drawing is placed inside this box */
+  padding: 64px 32px;          /* phone: room between the jagged edge and the text */
+  color: var(--white);         /* white text inside the black hole */
+}
+
+/* The heading and text lie on top of the drawing */
+.hole h2,
+.hole p {
+  position: relative;
+}
+
+.hole-art {
+  position: absolute;
+  inset: 0;                    /* exactly as big as the box with the text */
+  width: 100%;
+  height: 100%;
+  overflow: visible;           /* the cracks run out of the box */
+}
+
+/* "non-scaling-stroke": lines keep their thickness when the drawing stretches */
+.hole-black {
+  fill: var(--graphite);
+  stroke: #8C8C8C;             /* dark grey line right on the edge */
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hole-rim {
+  fill: none;
+  stroke: #CFCFCF;             /* light grey: the broken plaster edge */
+  stroke-width: 9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cracks path {
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The cracks may reach past the screen edge on small screens: cut them off there,
+   so the page never scrolls sideways */
+main {
+  overflow-x: clip;
 }
 
 /* Text in About and in project cards: same size and boldness as the skill tags */
@@ -647,6 +706,19 @@ img.project-image {
   :root {
     --side-space: 48px;
     --drips-height: 240px;
+    --section-space: 112px;
+  }
+
+  /* About: the hole sits in the middle-right */
+  .hole {
+    max-width: 620px;
+    margin-left: auto;         /* all free space on the left = pushed to the right */
+    padding: 72px 64px;
+  }
+
+  /* Main page only: 30% less (112px -> 78px) */
+  .home {
+    --section-space: 78px;
   }
 
   .welcome {
@@ -654,7 +726,7 @@ img.project-image {
   }
 
   .section {
-    padding-block: 112px; /* padding on top and bottom */
+    padding-block: var(--section-space); /* padding on top and bottom */
     padding-inline: 32px; /* padding left and right */
   }
 
