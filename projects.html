@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Lukeria Starikova</title>
+  <meta name="description" content="Projects by Lukeria Starikova, Creative Industries Management student in Berlin.">
+
+  <!-- Same font and same style file as the main page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- A smaller pink header, with the same drips -->
+  <header class="welcome welcome-small">
+    <a class="pill-link" href="index.html">← Back to home</a>
+
+    <h1 class="name name-small">
+      <span class="name-block name-first">My</span>
+      <span class="name-block name-last">work</span>
+    </h1>
+
+    <svg class="drips" aria-hidden="true">
+      <path id="drips-path"></path>
+    </svg>
+  </header>
+
+  <main>
+    <section class="section after-drips">
+
+      <!-- Project card 1: SPATIA. "card-lime" = lime is the accent colour of this card -->
+      <article class="project-card card-lime">
+        <h2 class="project-title">
+          <span class="project-name">SPATIA</span>
+          <span class="project-tagline">Walk the unbuilt</span>
+        </h2>
+        <p class="project-meta">Team project · VR accessibility testing for architects</p>
+
+        <h3 class="project-label">The task</h3>
+        <p>
+          Our team designed a service that lets architects test their buildings
+          in VR with people with disabilities, before anything is built.
+          We wanted it to feel modern and easy to use.
+        </p>
+
+        <h3 class="project-label">What I did</h3>
+        <ul class="project-list">
+          <li>Built the brand with AI tools and defined lime as the signal colour: SPATIA highlights accessibility problems the way lime highlights what matters.</li>
+          <li>Created the user persona, the customer journey and the feasibility plan.</li>
+          <li>Polished our presentation: added clear accents and made the slides easier to take in.</li>
+          <li>Refined the final version of our prototype website.</li>
+        </ul>
+
+        <h3 class="project-label">The result</h3>
+        <p>
+          A clear, consistent pitch and a working prototype that showed how
+          SPATIA could be built step by step.
+        </p>
+
+        <!-- The gallery. "alt" describes each image for people who can't see it.
+             loading="lazy" = load the image only when it is close to the screen. -->
+        <div class="project-images">
+          <img class="project-image" src="images/spatia-website.png" loading="lazy"
+               alt="Two SPATIA slides: the user persona “Meet Steve”, a 39-year-old senior architect, and his five-step customer journey">
+          <img class="project-image" src="images/spatia-toproduct.png" loading="lazy"
+               alt="SPATIA feasibility slide “From prototype to product”: timeline, user adoption, risks and solutions, maintenance and growth">
+          <img class="project-image" src="images/spatia-steve.jpeg" loading="lazy"
+               alt="Start page of the SPATIA prototype website: “Walk the unbuilt.” next to a floor plan with a tester’s route">
+        </div>
+      </article>
+
+      <!-- Project card 2: Food and Memories -->
+      <article class="project-card card-lime">
+        <h2 class="project-title">
+          <span class="project-name">Food and Memories</span>
+        </h2>
+        <p class="project-meta">Team research project · survey with 20 people who moved to Berlin</p>
+
+        <h3 class="project-label">What I did</h3>
+        <ul class="project-list">
+          <li>Helped design the survey in Microsoft Forms.</li>
+          <li>Analysed the answers with correlations.</li>
+          <li>Designed the presentation, including a meme slide about holiday dishes.</li>
+        </ul>
+
+        <h3 class="project-label">The result</h3>
+        <p>
+          People can find food from home in Berlin but rarely cook it, and missing
+          home food goes together with asking family for recipes (r&nbsp;=&nbsp;0.74).
+        </p>
+
+        <!-- Places for 1–2 images. To add one, replace a line with e.g.:
+             <img class="project-image" src="images/food-1.png" loading="lazy" alt="Describe the image here"> -->
+        <div class="project-images">
+          <div class="project-image">Image 1</div>
+          <div class="project-image">Image 2</div>
+        </div>
+      </article>
+
+      <!-- Project card 3: Entrepreneurship. TODO: replace the [square brackets] with the real text -->
+      <article class="project-card card-lime">
+        <h2 class="project-title">
+          <span class="project-name">[Entrepreneurship project name]</span>
+        </h2>
+        <p class="project-meta">[1–2 sentences: what the project was]</p>
+
+        <h3 class="project-label">What I did</h3>
+        <p>[your part]</p>
+
+        <h3 class="project-label">The result</h3>
+        <p>[what came out of it]</p>
+
+        <!-- Places for 1–2 images (see the comment in the card above) -->
+        <div class="project-images">
+          <div class="project-image">Image 1</div>
+          <div class="project-image">Image 2</div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- At the end: back to the main page, straight to Contact -->
+  <footer class="section page-end">
+    <p class="page-end-line">Like what you see?</p>
+    <a class="pill-link" href="index.html#contact">Contact me →</a>
+  </footer>
+
+</body>
+</html>

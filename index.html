@@ -25,6 +25,17 @@
       <span class="name-block name-last">Starikova</span>
     </h1>
 
+    <!-- The comic "burst" button: leads to the projects page.
+         The star shape is drawn as points (x,y) around the middle. -->
+    <a class="burst" href="projects.html">
+      <span class="burst-shape">
+        <svg viewBox="0 0 120 100" aria-hidden="true">
+          <polygon points="60,3 68,17 80,11 84,22 103,15 96,31 109,33 102,43 118,50 102,57 111,67 96,69 104,86 84,78 80,89 68,83 60,97 52,83 39,90 36,78 17,85 24,69 12,66 18,57 1,50 18,43 9,33 24,31 17,15 36,22 40,10 52,17"/>
+        </svg>
+        <span class="burst-text">My<br>work!</span>
+      </span>
+    </a>
+
     <!-- script.js draws the drips inside this empty path -->
     <svg class="drips" aria-hidden="true">
       <path id="drips-path"></path>
@@ -33,24 +44,18 @@
 
   <main>
     <!-- 2. About -->
-    <section class="section section-about" id="about">
+    <section class="section after-drips" id="about">
       <h2>About</h2>
       <p>
         I’m Lukeria, a Creative Industries Management student from Tbilisi,
         now based in Berlin. Languages have been my thing since school:
         I speak six and keep working on all of them. I have a strong visual
         sense and love shaping things so they feel easy to read, use and
-        work with. And I’m not afraid of numbers.
+        work with.
       </p>
     </section>
 
-    <!-- 3. Projects -->
-    <section class="section" id="projects">
-      <h2>Projects</h2>
-      <p>Placeholder: my project cards come here.</p>
-    </section>
-
-    <!-- 4. Skills & Languages (&amp; is how HTML writes "&") -->
+    <!-- 3. Skills & Languages (&amp; is how HTML writes "&") -->
     <section class="section" id="skills">
       <h2>Skills &amp; Languages</h2>
 
@@ -73,9 +78,58 @@
         <li class="tag">Canva</li>
         <li class="tag">Figma</li>
         <li class="tag">Make</li>
+        <li class="tag">Shopify</li>
+        <li class="tag">Stripe</li>
+        <li class="tag">Printful</li>
+        <li class="tag">Lokalise</li>
+        <li class="tag">Notion</li>
+        <li class="tag">Miro</li>
+        <li class="tag">Microsoft Forms</li>
         <li class="tag">Translation &amp; copy editing</li>
         <li class="tag">Inventory &amp; order tracking</li>
       </ul>
+    </section>
+
+    <!-- 4. Experience: newest job first. "ol" = a list where the order matters -->
+    <section class="section" id="experience">
+      <h2>Experience</h2>
+
+      <ol class="jobs">
+        <li class="job">
+          <h3 class="job-title">
+            <span class="job-company">Endel Sound GmbH</span>
+            <span class="job-role">Online Assistant &amp; Store Manager</span>
+          </h3>
+          <p class="job-meta">Berlin · 02/2026 – 08/2026</p>
+          <ul class="job-tasks">
+            <li>Managed documents, expenses, warehouse stock and order deliveries for the online store</li>
+            <li>Translated and edited advertising copy and in-app content</li>
+            <li>Updated prices in the App Store and Google Play</li>
+          </ul>
+        </li>
+
+        <li class="job">
+          <h3 class="job-title">
+            <span class="job-company">LLC Rusgidroarmatura</span>
+            <span class="job-role">Online Sales Manager</span>
+          </h3>
+          <p class="job-meta">Moscow (remote) · 02/2023 – 12/2025</p>
+          <ul class="job-tasks">
+            <li>Processed online orders and answered customer requests</li>
+          </ul>
+        </li>
+
+        <li class="job">
+          <h3 class="job-title">
+            <span class="job-company">LTD Georgian School</span>
+            <span class="job-role">Assistant to the Head of the Japanese Language Department</span>
+          </h3>
+          <p class="job-meta">Tbilisi · 07/2023 – 09/2025</p>
+          <ul class="job-tasks">
+            <li>Helped with scheduling, documents and student communication</li>
+          </ul>
+        </li>
+      </ol>
     </section>
 
   </main>
@@ -114,6 +168,8 @@
         <!-- Scoop 1 (lighter pink): rolled out to the left -->
         <path class="scoop scoop-back" d="M 38 282 C 32 242 56 206 96 204
                  C 136 202 162 238 156 282 Z"/>
+        <!-- its white shine: a curved stripe -->
+        <path class="shine" d="M 56 254 C 58 238 66 226 78 220"/>
 
         <!-- The cone. The inner group turns it 30° to the right,
              around the middle of its open end (206, 220). -->
@@ -127,6 +183,9 @@
         <!-- Scoop 2: still stuck in the open end of the cone -->
         <path class="scoop" d="M 116 282 C 102 234 134 180 186 176 Q 204 166 220 178
                  C 264 190 286 234 276 282 Z"/>
+        <!-- its white shine: a curved stripe, and a small dot below it -->
+        <path class="shine" d="M 140 250 C 142 226 152 206 168 194"/>
+        <path class="shine" d="M 139 268 L 139 270"/>
       </svg>
 
       <p class="bubble">It’s hot, so hot, it’s hard to handle.</p>

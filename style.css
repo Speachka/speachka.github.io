@@ -30,10 +30,12 @@ body {
 .welcome {
   position: relative;     /* the drips are placed relative to this box */
   display: flex;
-  align-items: center;    /* name is in the middle, top to bottom */
-  min-height: 72vh;       /* for older browsers */
-  min-height: 72svh;      /* 72% of the visible screen, so drips show too */
-  padding: 40px var(--side-space);
+  flex-direction: column;  /* things inside go one under the other */
+  justify-content: center; /* in the middle, top to bottom */
+  align-items: flex-start; /* on the left */
+  min-height: 25vh;       /* for older browsers */
+  min-height: 25svh;      /* phone: a quarter of the visible screen (TEST, was 50) */
+  padding: 60px var(--side-space); /* phone: 60px pink above and below the name (TEST, was 40px) */
   background: var(--fuchsia);
 }
 
@@ -63,6 +65,112 @@ body {
   color: var(--lime);
 }
 
+/* ---------- The "MY WORK!" burst button ---------- */
+.burst {
+  position: relative;
+  display: block;
+  width: 9.5rem;             /* phone: under the name */
+  margin: 28px 0 0 0.75rem;
+  color: var(--graphite);
+  font-size: 1.25rem;
+  text-decoration: none;
+  /* pops in once when the page loads (after 0.4 seconds) */
+  animation: burst-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.4s both;
+}
+
+/* This inner part is tilted, and it grows on hover */
+.burst-shape {
+  position: relative;
+  display: block;
+  transform: rotate(-8deg);
+  transition: transform 0.25s ease; /* changes smoothly, in a quarter second */
+}
+
+.burst svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.burst polygon {
+  fill: var(--lime);
+  stroke: var(--graphite);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.burst-text {
+  position: absolute;
+  inset: 0;                  /* lies exactly on top of the star */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Mouse over it (or keyboard focus): grows by 10%, same tilt.
+   When the mouse leaves, the transition above shrinks it back smoothly. */
+.burst:hover .burst-shape,
+.burst:focus-visible .burst-shape {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.burst:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 6px;
+}
+
+@keyframes burst-pop {
+  0%   { transform: scale(0); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Small header (projects page) ---------- */
+.welcome-small {
+  min-height: 0;
+  padding-block: 32px;
+}
+
+.name.name-small {
+  font-size: clamp(2.5rem, 13vw, 6rem);
+}
+
+/* A clear button-like link: "Back to home", "Contact me" */
+.pill-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 8px 18px;
+  border: 3px solid var(--graphite);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--graphite);
+  font-size: 1rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.pill-link:hover {
+  background: var(--lime);
+}
+
+.pill-link:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* The end of the projects page */
+.page-end-line {
+  margin-bottom: 16px;
+  font-size: clamp(1.75rem, 6vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
 /* ---------- Drips ---------- */
 .drips {
   position: absolute;
@@ -74,6 +182,12 @@ body {
   margin-top: -1px;       /* hides a thin gap between the box and the drips */
   fill: var(--fuchsia);
   pointer-events: none;   /* clicks go through the drips */
+}
+
+/* A drop that breaks off a drip and falls (script.js makes them) */
+.drop {
+  transform-box: fill-box;
+  transform-origin: center top;
 }
 
 /* The white sections lie ON TOP of the long drip,
@@ -93,8 +207,16 @@ footer {
   padding: 64px var(--side-space);
 }
 
-.section-about {
+/* The first section after the drips (About, or the projects list) */
+.after-drips {
   padding-top: calc(var(--drips-height) + 48px); /* room for the drips */
+}
+
+/* Text in About and in project cards: same size and boldness as the skill tags */
+#about p,
+.project-card p {
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 h2 {
@@ -178,6 +300,175 @@ p {
   font-weight: 700;
 }
 
+/* ---------- Project cards ---------- */
+.project-card {
+  --accent: var(--lime);       /* each card can get its own accent colour */
+  margin-top: 32px;
+  padding: 24px 20px 28px;
+  border: 3px solid var(--graphite);
+  background: var(--white);    /* covers a drip that may run behind the card */
+  box-shadow: 8px 8px 0 var(--accent); /* a solid coloured "shadow" behind the card */
+}
+
+/* Title: the name in a coloured block, the tagline below and a bit offset */
+.project-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.project-name {
+  padding: 0.08em 0.15em;
+  background: var(--accent);
+  font-size: clamp(2.25rem, 10vw, 4.5rem);
+  overflow-wrap: anywhere;     /* a very long word may break on small phones */
+  hyphens: auto;               /* ...with a hyphen, where the browser knows how */
+}
+
+.project-tagline {
+  margin-left: 0.6em;          /* offset, like the name on the welcome screen */
+  padding: 0.15em 0.3em;
+  background: var(--graphite);
+  color: var(--accent);
+  font-size: clamp(1.125rem, 4.5vw, 1.75rem);
+}
+
+.project-meta {
+  margin-top: 16px;
+}
+
+/* Small headings: "The task", "What I did", "The result" */
+.project-label {
+  display: inline-block;
+  margin: 28px 0 10px;
+  padding: 2px 8px;
+  background: var(--accent);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The list: same size and boldness as the card text, small squares as dots.
+   The job lists in Experience look the same. */
+.project-list,
+.job-tasks {
+  max-width: 60ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.project-list li,
+.job-tasks li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.project-list li + li,
+.job-tasks li + li {
+  margin-top: 8px;
+}
+
+.project-list li::before,
+.job-tasks li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--graphite);
+  background: var(--accent);
+}
+
+/* Images on phone: a row you can swipe sideways.
+   Each image is 80% of the row wide, so the next one peeks out. */
+.project-images {
+  display: grid;
+  grid-auto-flow: column;            /* next to each other */
+  grid-auto-columns: 80%;
+  gap: 16px;
+  margin-top: 28px;
+  overflow-x: auto;                  /* swipe inside the row, not the whole page */
+  scroll-snap-type: x mandatory;     /* after a swipe, stop neatly at an image */
+  padding-bottom: 8px;               /* a little room for the scroll bar */
+}
+
+.project-images > * {
+  scroll-snap-align: start;
+}
+
+/* Works for the empty places now and for real <img> later */
+.project-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;          /* every image box has the same shape */
+  object-fit: cover;            /* a real photo fills the box without stretching */
+  border: 3px dashed var(--graphite);
+  font-weight: 700;
+}
+
+/* A real image: shown whole (nothing cut off) on a dark box,
+   because the images have different shapes and the slides are dark too */
+img.project-image {
+  border-style: solid;
+  background: var(--graphite);
+  object-fit: contain;
+}
+
+/* ---------- Experience ---------- */
+.jobs {
+  --accent: var(--lime);       /* lime squares in the task lists */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  padding-block: 24px;
+  border-top: 3px solid var(--graphite); /* a strong line between the jobs */
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.job-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* The company in a lime block, like the stickers */
+.job-company {
+  padding: 2px 8px;
+  background: var(--lime);
+  font-size: clamp(1.375rem, 5vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.job-role {
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+
+.job-meta {
+  margin: 8px 0 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* ---------- Melted ice cream ---------- */
 .melt-scene {
   position: relative;       /* the bubble is placed inside this box */
@@ -199,6 +490,15 @@ p {
 
 .scoop-back {
   fill: var(--pink-light);  /* so you can see there are two scoops */
+}
+
+/* White shine on the scoops: thick white lines with round ends
+   (a very short line with round ends looks like a dot) */
+.shine {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 7;
+  stroke-linecap: round;
 }
 
 /* "fill-box" = stretch around the puddle itself, not the whole picture */
@@ -259,17 +559,19 @@ p {
   background: var(--white);
 }
 
-/* ---- What happens at the end of the page ---- */
+/* ---- The first time the ice cream comes into view ---- */
 .melt.is-melted .puddle {
   transform: scaleX(1.15);    /* 1. the puddle spreads */
 }
 
-.melt.is-melted .cone {
-  animation: wobble 0.8s ease-in-out 1.6s;          /* 2. the cone wobbles */
+/* 2. the cone wiggles: script.js adds this class every time
+      the ice cream comes into view, and removes it afterwards */
+.cone.is-wiggling {
+  animation: wobble 0.8s ease-in-out;
 }
 
 .melt.is-melted .bubble {
-  opacity: 1;                                       /* 3. the bubble pops up */
+  opacity: 1;                 /* 3. the bubble pops up, and stays */
   transform: scale(1) rotate(3deg);
   transition-delay: 2.4s;
 }
@@ -288,8 +590,17 @@ p {
     transition: none;
   }
 
-  .melt.is-melted .cone {
+  .cone.is-wiggling {
     animation: none;
+  }
+
+  /* The burst: no pop-in, and on hover it grows at once, without movement */
+  .burst {
+    animation: none;
+  }
+
+  .burst-shape {
+    transition: none;
   }
 
   .melt .bubble,
@@ -338,13 +649,86 @@ p {
     --drips-height: 240px;
   }
 
+  .welcome {
+    padding-block: 40px;  /* tablet and desktop: 40px above and below */
+  }
+
   .section {
     padding-block: 112px; /* padding on top and bottom */
     padding-inline: 32px; /* padding left and right */
   }
 
-  .section-about {
-    padding-top: calc(var(--drips-height) + 80px);
+  .welcome {
+    /* Screen height minus 360px: room for the drips (240px)
+       and for the start of About to peek out at the bottom */
+    min-height: calc(100vh - 360px);   /* for older browsers */
+    min-height: calc(100svh - 360px);
+  }
+
+  .name {
+    /* 12% of the width, but never taller than 17% of the screen height,
+       so the name also fits on low laptop screens */
+    font-size: clamp(2.25rem, min(12vw, 17vh), 10rem);   /* for older browsers */
+    font-size: clamp(2.25rem, min(12vw, 17svh), 10rem);
+  }
+
+  /* The burst: on the right, level with the middle of the name */
+  .burst {
+    --burst-width: clamp(10.8rem, 16.8vw, 15.6rem); /* 20% smaller than 13.5rem, 21vw, 19.5rem */
+    position: absolute;
+    /* its centre at 80% of the width: start half its width further left */
+    left: calc(80% - var(--burst-width) / 2);
+    /* its centre at half the height (the name is in the middle too).
+       The star is 100/120 as tall as it is wide: half of that is 5/12. */
+    top: calc(50% - var(--burst-width) * 5 / 12);
+    width: var(--burst-width);
+    margin: 0;
+    font-size: calc(var(--burst-width) * 0.13); /* text grows with the star */
+  }
+
+  .welcome-small {
+    min-height: 0;
+    padding-block: 48px;
+  }
+
+  .after-drips {
+    padding-top: calc(var(--drips-height) + 16px);
+  }
+
+  .project-card {
+    padding: 40px 40px 44px;
+    box-shadow: 12px 12px 0 var(--accent);
+  }
+
+  /* Images: three side by side, no swiping needed */
+  .project-images {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  /* Experience: place and dates on the left, the rest on the right */
+  .job {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    column-gap: 32px;
+    padding-block: 32px;
+  }
+
+  .job-meta {
+    grid-column: 1;
+    grid-row: 1 / span 2;   /* the left column, next to title and tasks */
+    margin: 4px 0 0;
+  }
+
+  .job-title,
+  .job-tasks {
+    grid-column: 2;
+  }
+
+  .job-tasks {
+    margin-top: 12px;
   }
 
   /* Less space above Contact, so the ice cream and its bubble
@@ -375,6 +759,6 @@ p {
 /* Only from 1280px, where there is enough white space on the right */
 @media (min-width: 1280px) {
   .melt-scene {
-    margin-right: -56px;            /* 56px past the right edge of the text area */
+    margin-right: -80px;            /* 80px past the right edge of the text area */
   }
 }
