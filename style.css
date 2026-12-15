@@ -204,6 +204,15 @@ footer {
   z-index: 1;
 }
 
+/* Safety net for iPhone: if Safari still turns a date or number into a link,
+   keep it looking like normal text */
+a[href^="tel"],
+a[x-apple-data-detectors] {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
+}
+
 /* ---------- Sections below ---------- */
 .section {
   max-width: 1100px;
