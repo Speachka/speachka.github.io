@@ -618,6 +618,46 @@ img.project-image {
   80% { transform: rotate(-2deg); }
 }
 
+/* ---------- "Back to top" button ---------- */
+.to-top {
+  position: fixed;              /* stays in the corner while scrolling */
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;                  /* above everything */
+  width: 56px;                  /* big enough to tap with a finger */
+  height: 56px;
+  border: 2px solid var(--graphite);
+  border-radius: 50%;           /* round */
+  background: var(--lime);
+  color: var(--graphite);
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  /* hidden at first: invisible, a bit lower, and not clickable */
+  opacity: 0;
+  transform: translateY(12px) rotate(-6deg);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-6deg); /* a bit crooked, like the stickers */
+  pointer-events: auto;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+  background: var(--fuchsia);
+}
+
+.to-top:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
 /* Calm mode: show the end result at once, without movement */
 @media (prefers-reduced-motion: reduce) {
   .melt .puddle,
@@ -636,6 +676,11 @@ img.project-image {
   }
 
   .burst-shape {
+    transition: none;
+  }
+
+  /* The back-to-top button just appears, without sliding */
+  .to-top {
     transition: none;
   }
 

@@ -175,3 +175,38 @@ if (melt) {
 
   watcher.observe(scene);
 }
+
+
+// ---------- The "back to top" button (on both pages) ----------
+
+const toTop = document.querySelector(".to-top");
+
+// Things the button must never cover
+const keepFree = document.querySelectorAll(".melt-scene, .contact-links a, .pill-link");
+
+// Do two boxes on the screen overlap?
+function overlap(a, b) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
+function updateToTop() {
+  const scrolledDown = window.scrollY > 400; // shown only after scrolling a bit
+  const box = toTop.getBoundingClientRect();
+  let covers = false;
+  for (const el of keepFree) {
+    if (overlap(box, el.getBoundingClientRect())) covers = true;
+  }
+  // "is-visible" shows the button (see style.css)
+  toTop.classList.toggle("is-visible", scrolledDown && !covers);
+}
+
+if (toTop) {
+  window.addEventListener("scroll", updateToTop);
+  window.addEventListener("resize", updateToTop);
+  updateToTop();
+
+  // Click: back to the top. Smooth, or a jump in calm mode
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: calmMode ? "auto" : "smooth" });
+  });
+}
