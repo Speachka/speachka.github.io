@@ -107,8 +107,6 @@ window.addEventListener("load", () => drawDrips(currentTime));
 
 // ---------- Falling drops (a hint: "there is more below") ----------
 
-const hole = document.querySelector(".hole"); // only on the main page
-
 // Every few seconds one drop breaks off a random drip
 // and falls down past the bottom edge of the screen.
 function dropOne() {
@@ -116,20 +114,8 @@ function dropOne() {
   const top = svg.getBoundingClientRect().top + tip.y; // the tip on the screen
   if (top < 0 || top > window.innerHeight) return;     // tip not visible: skip
 
-  // Normally the drop falls to below the screen...
-  let fall = window.innerHeight - top + tip.r * 4;
-
-  // ...but above the About hole it falls INTO the hole. The hole lies on top
-  // of the drips, so the drop disappears behind its black edge. It stops at
-  // 30% of the height of the hole, where it is hidden, and is removed there.
-  if (hole) {
-    const box = hole.getBoundingClientRect();
-    const x = svg.getBoundingClientRect().left + tip.x;
-    const margin = box.width * 0.06;             // not at the jagged sides
-    if (x > box.left + margin && x < box.right - margin) {
-      fall = box.top + box.height * 0.3 - top;
-    }
-  }
+  // The drop falls to below the screen
+  const fall = window.innerHeight - top + tip.r * 4;
 
   // A new pink circle, sitting inside the round tip of the drip
   const drop = document.createElementNS("http://www.w3.org/2000/svg", "circle");

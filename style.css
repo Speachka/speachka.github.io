@@ -218,61 +218,38 @@ footer {
   padding-top: calc(var(--drips-height) + 48px); /* room for the drips */
 }
 
-/* ---------- About: the hole in the wall ---------- */
-.hole {
-  position: relative;          /* the drawing is placed inside this box */
-  padding: 64px 32px;          /* phone: room between the jagged edge and the text */
-  color: var(--white);         /* white text inside the black hole */
+/* ---------- About ---------- */
+/* Three short paragraphs in black, a bit bigger than the skill tags */
+#about p {
+  font-size: 1.125rem;
+  font-weight: 700;            /* bold, like the rest of the text */
+  line-height: 1.6;
 }
 
-/* The heading and text lie on top of the drawing */
-.hole h2,
-.hole p {
-  position: relative;
+#about p + p {
+  margin-top: 1em;             /* space between the paragraphs */
 }
 
-.hole-art {
-  position: absolute;
-  inset: 0;                    /* exactly as big as the box with the text */
-  width: 100%;
-  height: 100%;
-  overflow: visible;           /* the cracks run out of the box */
+/* Key phrases in colour blocks, like the name at the top */
+.highlight {
+  position: relative;          /* lets us move the block a little */
+  padding: 0.05em 0.25em;
+  color: var(--graphite);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* if the phrase breaks onto 2 lines, each line gets its own block */
 }
 
-/* "non-scaling-stroke": lines keep their thickness when the drawing stretches */
-.hole-black {
-  fill: var(--graphite);
-  stroke: #8C8C8C;             /* dark grey line right on the edge */
-  stroke-width: 3;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.highlight-lime {
+  background: var(--lime);
+  top: -0.12em;                /* slightly up */
 }
 
-.hole-rim {
-  fill: none;
-  stroke: #CFCFCF;             /* light grey: the broken plaster edge */
-  stroke-width: 9;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.highlight-pink {
+  background: var(--fuchsia);
+  top: 0.12em;                 /* slightly down */
 }
 
-.cracks path {
-  fill: none;
-  stroke: var(--graphite);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* The cracks may reach past the screen edge on small screens: cut them off there,
-   so the page never scrolls sideways */
-main {
-  overflow-x: clip;
-}
-
-/* Text in About and in project cards: same size and boldness as the skill tags */
-#about p,
+/* Text in project cards: same size and boldness as the skill tags */
 .project-card p {
   font-size: 1rem;
   font-weight: 700;
@@ -709,11 +686,8 @@ img.project-image {
     --section-space: 112px;
   }
 
-  /* About: the hole sits in the middle-right */
-  .hole {
-    max-width: 620px;
-    margin-left: auto;         /* all free space on the left = pushed to the right */
-    padding: 72px 64px;
+  #about p {
+    font-size: 1.25rem;
   }
 
   /* Main page only: 30% less (112px -> 78px) */
