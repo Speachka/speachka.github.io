@@ -620,9 +620,9 @@ img.project-image {
 
 /* ---------- "Back to top" button ---------- */
 .to-top {
-  position: fixed;              /* stays in the corner while scrolling */
-  right: 16px;
-  bottom: 16px;
+  position: fixed;              /* stays in place while scrolling */
+  right: 80px;                  /* away from the corner */
+  bottom: 40px;
   z-index: 10;                  /* above everything */
   width: 56px;                  /* big enough to tap with a finger */
   height: 56px;
@@ -630,25 +630,37 @@ img.project-image {
   border-radius: 50%;           /* round */
   background: var(--lime);
   color: var(--graphite);
-  font: inherit;
-  font-size: 1.75rem;
-  font-weight: 900;
-  line-height: 1;
+  display: grid;
+  place-items: center;          /* the arrow exactly in the middle */
+  padding: 0;
   cursor: pointer;
   /* hidden at first: invisible, a bit lower, and not clickable */
   opacity: 0;
-  transform: translateY(12px) rotate(-6deg);
+  transform: translateY(12px);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .to-top.is-visible {
   opacity: 1;
-  transform: translateY(0) rotate(-6deg); /* a bit crooked, like the stickers */
+  transform: translateY(0);
   pointer-events: auto;
 }
 
+/* The arrow: a thick black line with round ends */
+.to-top svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--graphite);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pink when hovered or pressed */
 .to-top:hover,
+.to-top:active,
 .to-top:focus-visible {
   background: var(--fuchsia);
 }
