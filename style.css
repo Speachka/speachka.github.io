@@ -649,8 +649,8 @@ img.project-image {
 
 /* The arrow: a thick black line with round ends */
 .to-top svg {
-  width: 40px;
-  height: 40px;
+  width: 27px;
+  height: 27px;
   overflow: visible;
   fill: none;
   stroke: var(--graphite);
